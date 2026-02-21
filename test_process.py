@@ -18,7 +18,7 @@ from google.genai import types
 # ── Config ────────────────────────────────────────────────────────────────────
 INPUT_VIDEO  = r"C:\Users\Dell\Desktop\video gen\uploads\ff47b13d_in.mp4"
 OUTPUT_VIDEO = r"C:\Users\Dell\Desktop\video gen\test_output.mp4"
-API_KEY      = "AIzaSyBADZJ2LUoLHe_RsYFbVDBh6F-W6glEy2g"
+API_KEY      = ""
 
 client = genai.Client(api_key=API_KEY)
 
