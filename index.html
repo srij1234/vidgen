@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SketchFrame AI — Video Art Generator</title>
+  <meta name="description" content="Upload your video and watch AI add beautiful scribble art and animated paper textures." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Noise overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M4 24L12 8L16 18L20 12L24 24H4Z" stroke="url(#g1)" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="20" cy="8" r="3" fill="url(#g2)" opacity="0.9"/>
+          <defs>
+            <linearGradient id="g1" x1="4" y1="8" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#f472b6"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="17" y1="5" x2="23" y2="11" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f472b6"/>
+              <stop offset="1" stop-color="#fb923c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-name">SketchFrame <span class="logo-ai">AI</span></span>
+    </div>
+    <nav class="nav-pills">
+      <a href="#upload" class="nav-pill active">Studio</a>
+      <a href="#how-it-works" class="nav-pill">How it works</a>
+    </nav>
+    <div class="header-badge">
+      <span class="badge-dot"></span>
+      Powered by Gemini &amp; Veo
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="upload">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-pill">✦ New — AI Video Art</span>
+      </div>
+      <h1 class="hero-title">Transform your<br><span class="gradient-text">video into art</span></h1>
+      <p class="hero-subtitle">
+        Upload any video and our AI adds hand-drawn scribbles, animated paper textures, and artistic frame separators — all powered by Google Gemini.
+      </p>
+    </div>
+
+    <!-- Upload Card -->
+    <div class="upload-card" id="uploadCard">
+      <div class="upload-zone" id="dropZone">
+        <div class="upload-inner">
+          <div class="upload-icon-wrap">
+            <div class="upload-icon-ring ring-1"></div>
+            <div class="upload-icon-ring ring-2"></div>
+            <div class="upload-icon-ring ring-3"></div>
+            <div class="upload-icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M18 6v18M10 14l8-8 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 28h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="upload-title">Drop your video here</h3>
+          <p class="upload-sub">or <label for="fileInput" class="file-label">browse files</label></p>
+          <p class="upload-hint">MP4, MOV, AVI, MKV — up to 500 MB</p>
+          <input type="file" id="fileInput" accept="video/*" hidden />
+        </div>
+      </div>
+
+      <!-- File preview -->
+      <div class="file-preview hidden" id="filePreview">
+        <div class="preview-header">
+          <div class="preview-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M10 9l5 3-5 3V9z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="preview-info">
+            <span class="preview-name" id="previewName">video.mp4</span>
+            <span class="preview-size" id="previewSize">0 MB</span>
+          </div>
+          <button class="preview-remove" id="removeFile" aria-label="Remove file">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <video class="preview-video" id="previewVideo" controls></video>
+      </div>
+
+      <!-- Effect Options -->
+      <div class="effects-panel" id="effectsPanel">
+        <h4 class="effects-title">Effects to apply</h4>
+        <div class="effects-grid">
+          <label class="effect-toggle active" id="toggleScribble">
+            <input type="checkbox" checked id="cbScribble" />
+            <div class="effect-icon">🎨</div>
+            <div class="effect-info">
+              <span class="effect-name">Colorful Scribbles</span>
+              <span class="effect-desc">Random hand-drawn overlays</span>
+            </div>
+            <div class="toggle-indicator"></div>
+          </label>
+          <label class="effect-toggle active" id="togglePaper">
+            <input type="checkbox" checked id="cbPaper" />
+            <div class="effect-icon">📜</div>
+            <div class="effect-info">
+              <span class="effect-name">Paper Texture</span>
+              <span class="effect-desc">Animated parchment frame</span>
+            </div>
+            <div class="toggle-indicator"></div>
+          </label>
+          <label class="effect-toggle active" id="toggleSeparator">
+            <input type="checkbox" checked id="cbSeparator" />
+            <div class="effect-icon">✦</div>
+            <div class="effect-info">
+              <span class="effect-name">Frame Separator</span>
+              <span class="effect-desc">White foreground overlay</span>
+            </div>
+            <div class="toggle-indicator"></div>
+          </label>
+        </div>
+
+        <!-- Intensity slider -->
+        <div class="slider-group">
+          <label class="slider-label">
+            <span>Effect Intensity</span>
+            <span class="slider-value" id="intensityValue">65%</span>
+          </label>
+          <div class="slider-track">
+            <input type="range" min="10" max="100" value="65" class="slider" id="intensitySlider" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Button -->
+      <button class="process-btn hidden" id="processBtn">
+        <span class="btn-text">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2a7 7 0 100 14A7 7 0 009 2z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 9l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Generate Art Video
+        </span>
+        <span class="btn-shine"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Processing overlay -->
+  <div class="processing-overlay hidden" id="processingOverlay">
+    <div class="processing-card">
+      <div class="processing-animation">
+        <div class="proc-ring proc-ring-1"></div>
+        <div class="proc-ring proc-ring-2"></div>
+        <div class="proc-ring proc-ring-3"></div>
+        <div class="proc-center">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4v8M26.4 10.6l-5.66 5.66M28 22h-8M21.6 28l-5.66-5.66M16 28v-8M5.6 21.4l5.66-5.66M4 10h8M10.4 5.6l5.66 5.66" stroke="url(#pg)" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="pg" x1="4" y1="4" x2="28" y2="28">
+                <stop stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <h3 class="proc-title">Generating your art video</h3>
+      <p class="proc-status" id="procStatus">Uploading video...</p>
+      <div class="proc-progress-track">
+        <div class="proc-progress-bar" id="procBar"></div>
+      </div>
+      <p class="proc-eta" id="procEta">Estimated time: calculating...</p>
+    </div>
+  </div>
+
+  <!-- Result Section -->
+  <div class="result-section hidden" id="resultSection">
+    <div class="result-card">
+      <div class="result-header">
+        <div class="result-badge">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1l1.8 3.6L14 5.2l-3 2.9.7 4.1L8 10.4l-3.7 1.8.7-4.1-3-2.9 4.2-.6L8 1z" fill="url(#rg)"/>
+            <defs><linearGradient id="rg" x1="1" y1="1" x2="14" y2="14"><stop stop-color="#fbbf24"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+          </svg>
+          Art video ready!
+        </div>
+        <h2 class="result-title">Here's your masterpiece</h2>
+      </div>
+      <div class="result-video-wrap">
+        <video class="result-video" id="resultVideo" controls></video>
+      </div>
+      <div class="result-actions">
+        <a class="download-btn" id="downloadBtn" href="#" download="sketchframe-output.mp4">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2v10M5 9l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Download Video
+        </a>
+        <button class="retry-btn" id="retryBtn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 8a6 6 0 016-6 6 6 0 015.2 3H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 8a6 6 0 01-6 6 6 6 0 01-5.2-3H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M13 5l.5 2.5L11 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 11l-.5-2.5L5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Process Another
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <section class="how-section" id="how-it-works">
+    <div class="how-inner">
+      <div class="section-badge">How it works</div>
+      <h2 class="section-title">Three steps to art</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📤</div>
+          <h3>Upload</h3>
+          <p>Drop any video file. We support all common formats up to 500 MB.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI Processes</h3>
+          <p>Gemini analyzes your frames. Random scribbles and paper textures are applied artistically.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">⬇️</div>
+          <h3>Download</h3>
+          <p>Preview the art video directly in the browser and download in full quality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with <span class="heart">♥</span> using <strong>Google Gemini</strong>, <strong>Imagen</strong> &amp; <strong>Veo 3</strong></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
